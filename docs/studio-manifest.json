@@ -1,0 +1,67 @@
+{
+  "tool": "builtin image_gen",
+  "date": "2026-10-09",
+  "assets": [
+    {
+      "id": "00",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-00.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-3f0fd136-5ff9-4bba-b9a3-63b5c1e2f9a7.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-00-studio.png"
+    },
+    {
+      "id": "01",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-01.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-cf6fc3b7-db72-4b21-bf77-a934464c9ab6.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-01-studio.png"
+    },
+    {
+      "id": "02",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-02.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-0606912a-4439-45b6-84da-2b41b5db215c.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-02-studio.png"
+    },
+    {
+      "id": "03",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-03.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-728d8d40-24d8-4e22-b2cd-06ffdefccca5.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-03-studio.png"
+    },
+    {
+      "id": "04",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-04.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-8763fa1a-8ca1-4d84-8f61-a2132a292360.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-04-studio.png"
+    },
+    {
+      "id": "05",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-05.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-fe8356a3-c81c-4280-bdf9-c72b12c9684a.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-05-studio.png"
+    },
+    {
+      "id": "36",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-36.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-e78037c4-d801-479a-a4ba-10f7b4ded35e.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-36-studio.png"
+    },
+    {
+      "id": "37",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-37.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-e611fdfc-698e-495b-b1d8-f656294db334.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-37-studio.png"
+    },
+    {
+      "id": "38",
+      "source": "/workspace/scratch/a3441c8a9466/wadhwa-trophies/public/media/award-38.webp",
+      "generated": "/workspace/scratch/a3441c8a9466/generated_images/exec-11bc5879-7ca8-4fa2-ac5a-cb7e3bc364c3.png",
+      "output": "/workspace/scratch/a3441c8a9466/studio-generated/award-38-studio.png"
+    }
+  ],
+  "warnings": [
+    "Generated edits preserve recognizable product models and counts, but reconstruct fine detail rather than provide pixel-identical cutouts.",
+    "00: fine engraving and Tamil lettering reconstructed; possible letter differences in top-right rim text.",
+    "37: main printed text preserved; small logo/crest typography reconstructed.",
+    "38: main engraved text preserved; small Worldchefs logo lettering reconstructed.",
+    "36: ribbons retouched into neater lengths and ends; product count, shape, materials and bases retained."
+  ]
+}
