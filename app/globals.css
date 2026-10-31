@@ -1812,3 +1812,76 @@ h2 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Process section (How it's made): compact pinned layout for phones */
+@media (max-width: 799px) {
+  .process-enhanced {
+    min-height: 0;
+    padding: 18px 5% 22px;
+  }
+
+  .process-enhanced .section-heading {
+    margin-bottom: 12px;
+  }
+
+  .process-enhanced .section-heading .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .process-enhanced h2 {
+    font-size: clamp(1.7rem, 7vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .process-enhanced .process-layout {
+    display: block;
+  }
+
+  .process-enhanced .process-rail {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    font-size: 0.95rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .process-enhanced .process-stage {
+    height: auto;
+  }
+
+  .process-enhanced .process-panel {
+    min-height: 0;
+    padding: 18px 8px 8px;
+    border-top: 0;
+  }
+
+  .process-enhanced .process-number {
+    font-size: 8.5rem;
+    top: 4px;
+  }
+
+  .process-enhanced .process-icon {
+    margin-bottom: 8px;
+  }
+
+  .process-enhanced .process-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .process-enhanced .process-panel .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .process-enhanced .process-panel h3 {
+    font-size: clamp(1.45rem, 6.2vw, 1.8rem);
+    margin-bottom: 10px;
+  }
+
+  .process-enhanced .process-detail {
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+}
