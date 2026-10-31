@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { media } from '@/lib/media';
 
 const sessionKey = 'wadhwa-welcome-seen';
 
@@ -35,7 +36,7 @@ export function SplashScreen() {
     <aside className="welcome-splash" aria-label="Welcome to Wadhwa Trophies">
       <div className="welcome-content">
         <div className="welcome-trophy">
-          <Image src="/media/award-30.webp" alt="" width={220} height={260} priority />
+          <Image src={media('award-30.webp')} alt="" width={220} height={260} priority />
         </div>
         <p className="welcome-name">Wadhwa Trophies</p>
         <p className="welcome-caption">MADE FOR YOUR MOMENT</p>

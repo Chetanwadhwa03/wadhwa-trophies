@@ -50,50 +50,69 @@ export function ProcessStory() {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const media = gsap.matchMedia();
-    media.add(
-      '(min-width: 800px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const context = gsap.context(() => {
-          const section = root.current!;
-          section.classList.add('process-enhanced');
-          const panels = gsap.utils.toArray<HTMLElement>('.process-panel', section);
-          gsap.set(panels.slice(1), { yPercent: 110, autoAlpha: 0 });
-          const timeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 80px',
-              end: '+=280%',
-              pin: true,
-              scrub: 0.65,
-              anticipatePin: 1,
-              onUpdate: (self) =>
-                setActive(Math.min(4, Math.floor(self.progress * 4.999))),
-            },
-          });
-          timeline.to({}, { duration: 0.3 });
-          for (let i = 1; i < panels.length; i++) {
-            timeline
-              .to(panels[i - 1], {
-                yPercent: -90,
-                autoAlpha: 0,
-                duration: 0.65,
-                ease: 'power1.inOut',
-              })
-              .to(
-                panels[i],
-                { yPercent: 0, autoAlpha: 1, duration: 0.65, ease: 'power1.inOut' },
-                '<',
-              )
-              .to({}, { duration: 0.35 });
-          }
-          timeline.to({}, { duration: 0.35 });
-        }, root);
-        return () => {
-          context.revert();
-          root.current?.classList.remove('process-enhanced');
-        };
-      },
-    );
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const context = gsap.context(() => {
+        const section = root.current!;
+        section.classList.add('process-enhanced');
+        const panels = gsap.utils.toArray<HTMLElement>('.process-panel', section);
+        const parts = (panel: HTMLElement) =>
+          gsap.utils.toArray<HTMLElement>(
+            '.process-icon, .eyebrow, h3, .process-detail',
+            panel,
+          );
+        // Only the first pointer is visible when the section locks in place.
+        gsap.set(panels.slice(1), { autoAlpha: 0 });
+        gsap.set(panels.slice(1).flatMap(parts), { autoAlpha: 0, y: 28 });
+
+        const timeline = gsap.timeline({
+          defaults: { ease: 'power2.inOut' },
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top+=80',
+            end: () =>
+              `+=${Math.max(window.innerHeight, 700) * (panels.length - 1) * 0.9}`,
+            pin: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) =>
+              setActive(
+                Math.min(
+                  panels.length - 1,
+                  Math.round(self.progress * (panels.length - 1)),
+                ),
+              ),
+          },
+        });
+        // Short hold on the first pointer so the screen "locks" before anything moves.
+        timeline.to({}, { duration: 0.35 });
+        for (let i = 1; i < panels.length; i++) {
+          const outgoing = panels[i - 1];
+          const incoming = panels[i];
+          timeline.addLabel(`step${i}`);
+          // Fade the current pointer out (drifting slightly upward)...
+          timeline.to(
+            parts(outgoing),
+            { autoAlpha: 0, y: -28, duration: 0.5, stagger: 0.04 },
+            `step${i}`,
+          );
+          timeline.to(outgoing, { autoAlpha: 0, duration: 0.01 }, `step${i}+=0.55`);
+          // ...then fade the next pointer in (rising from below), line by line.
+          timeline.set(incoming, { autoAlpha: 1 }, `step${i}+=0.55`);
+          timeline.to(
+            parts(incoming),
+            { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08 },
+            `step${i}+=0.55`,
+          );
+          // Hold so each pointer can be read before the next transition.
+          timeline.to({}, { duration: 0.6 });
+        }
+      }, root);
+      return () => {
+        context.revert();
+        root.current?.classList.remove('process-enhanced');
+      };
+    });
     return () => media.revert();
   }, []);
   return (

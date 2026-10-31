@@ -1,4 +1,5 @@
 import { type Category, products } from './catalogue';
+import { media } from './media';
 
 export type Collection = {
   slug: string;
@@ -17,7 +18,7 @@ export const collections: Collection[] = [
     subtitle: 'For the love of the game.',
     description:
       'Tournament cups, player awards and trophies for the moments that decide the match. From the first whistle to the final celebration.',
-    image: '/media/award-36-studio.webp',
+    image: media('award-36-studio.webp'),
   },
   {
     slug: 'corporate',
@@ -25,8 +26,8 @@ export const collections: Collection[] = [
     subtitle: 'Extraordinary work. Lasting recognition.',
     description:
       'Crystal awards, presentation pieces and mementos that put people and their achievements in the spotlight.',
-    image: '/media/award-34.webp',
-    video: '/media/crystal-film.mp4',
+    image: media('award-34.webp'),
+    video: media('crystal-film.mp4'),
   },
   {
     slug: 'academic',
@@ -34,7 +35,7 @@ export const collections: Collection[] = [
     subtitle: 'Big dreams deserve their moment.',
     description:
       'Celebrate academic achievement, creative talent and every meaningful milestone with a personalised award.',
-    image: '/media/award-07.webp',
+    image: media('award-07.webp'),
   },
   {
     slug: 'medals',
@@ -42,8 +43,8 @@ export const collections: Collection[] = [
     subtitle: 'Every effort deserves recognition.',
     description:
       'Medals for the winners, the teams and everyone who showed up and gave their best. Explore finishes and personalisation options.',
-    image: '/media/award-05-studio.webp',
-    video: '/media/medals-film.mp4',
+    image: media('award-05-studio.webp'),
+    video: media('medals-film.mp4'),
   },
 ];
 

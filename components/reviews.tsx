@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { business, whatsappUrl } from '@/lib/business';
 import type { ReviewData } from '@/lib/reviews';
+import { media } from '@/lib/media';
 
 export function Reviews({ data }: { data: ReviewData }) {
   const [paused, setPaused] = useState(false);
@@ -20,7 +21,7 @@ export function Reviews({ data }: { data: ReviewData }) {
         <div className="google-rating">
           <img
             className="google-logo"
-            src="/google-maps.svg"
+            src={media('google-maps.svg')}
             alt="Google Maps"
             height={18}
           />

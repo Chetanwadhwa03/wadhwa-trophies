@@ -1,3 +1,5 @@
+import { media } from './media';
+
 export type Category = 'Sports' | 'Corporate' | 'Academic' | 'Medals';
 export type Product = {
   id: string;
@@ -56,7 +58,9 @@ export const products: Product[] = Object.entries(names).map(
     id: `WT-${String(Number(index) + 1).padStart(3, '0')}`,
     name,
     category,
-    image: `/media/award-${index.padStart(2, '0')}${studioImages.has(Number(index)) ? '-studio' : ''}.webp`,
+    image: media(
+      `award-${index.padStart(2, '0')}${studioImages.has(Number(index)) ? '-studio' : ''}.webp`,
+    ),
     description:
       'Personalise with your event, recipient name and logo. Ask us for available sizes, finishes and a quote.',
   }),

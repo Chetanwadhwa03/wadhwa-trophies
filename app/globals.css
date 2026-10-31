@@ -1289,13 +1289,12 @@ h2 {
 
 .process-enhanced .process-stage {
   position: relative;
-  height: 350px;
+  display: grid;
   overflow: hidden;
 }
 
 .process-enhanced .process-panel {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
 }
 
 .contact {

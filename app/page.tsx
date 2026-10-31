@@ -10,6 +10,7 @@ import { SplashScreen } from '@/components/splash-screen';
 import { Reviews } from '@/components/reviews';
 import { business, siteUrl } from '@/lib/business';
 import { getReviews } from '@/lib/reviews';
+import { media } from '@/lib/media';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -67,8 +68,8 @@ export default function Home() {
       <main id="main">
         <section className="hero">
           <Video
-            src="/media/medals-film.mp4"
-            poster="/media/award-05-studio.webp"
+            src={media('medals-film.mp4')}
+            poster={media('award-05-studio.webp')}
             label="Medals in the spotlight"
             priority
           />
