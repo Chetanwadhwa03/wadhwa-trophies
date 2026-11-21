@@ -8,43 +8,45 @@ import { Trophy, PenTool, Scissors, PackageCheck, Star } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+
 const steps = [
   {
     icon: Trophy,
-    title: 'Find the one.',
+    title: 'Tell us about your event.',
     detail:
-      'Choose a model you love. Tell us the quantity, occasion and date — we’ll help you get the details right.',
-    tag: '01 / CHOOSE YOUR MODEL',
+      'Share your occasion, quantity, budget and event date. Tell us what you have in mind & we’ll take it from there.',
+    tag: '01 / UNDERSTAND YOUR EVENT',
   },
   {
     icon: PenTool,
-    title: 'Make it yours.',
+    title: 'Let’s plan every recognition.',
     detail:
-      'Share your names, logo and message. Our graphic designer brings your content together into a design made for your occasion.',
-    tag: '02 / DESIGN TOGETHER',
+      'From winner and runner-up trophies to participant medals and special awards, we’ll help you plan the right recognition for every part of your event.',
+    tag: '02 / PLAN YOUR AWARDS',
   },
   {
     icon: Scissors,
-    title: 'Precision takes over.',
+    title: 'Make every detail yours.',
     detail:
-      'Your artwork is printed and cut by professionals, with attention to the little details that make the finished award stand out.',
-    tag: '03 / PRINT & CUT',
+      'Share your names, logos and messages. We’ll work with you on the design and personalisation to make every award reflect your event.',
+    tag: '03 / DESIGN & PERSONALISE',
   },
   {
     icon: PackageCheck,
-    title: 'Ready for the big moment.',
+    title: 'Crafted through trusted partners.',
     detail:
-      'We carefully apply the design, finish your awards and arrange delivery or pickup. Next stop: the presentation.',
-    tag: '04 / FINISH & DELIVER',
+      'Backed by a trusted manufacturing network, we coordinate production, customisation and finishing to bring your approved designs to life.',
+    tag: '04 / PRODUCTION & FULFILMENT',
   },
   {
     icon: Star,
-    title: 'Your winner gets a trophy.\nWe hope for five stars.',
+    title: 'Your experience means everything.',
     detail:
-      'If we’ve earned that smile, tell Google about it. Your honest review helps our small business reach its next big moment.',
-    tag: '05 / THE HAPPY ENDING',
+      'Seeing your event come together makes our work worthwhile. If you loved the experience, we’d be grateful if you shared your honest feedback on Google.',
+    tag: '05 / YOUR FEEDBACK',
   },
 ];
+
 
 export function ProcessStory() {
   const root = useRef<HTMLElement>(null);

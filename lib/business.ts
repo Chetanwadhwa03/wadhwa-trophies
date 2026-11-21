@@ -7,7 +7,7 @@ export const business = {
   phoneHref: '+919873179389',
   whatsapp: '919873179389',
   address:
-    'G-1/376, Ground Floor, Street 7, Dal Mill Road, Uttam Nagar, New Delhi 110059',
+    'G-1/555, Dal Mill Rd, Phase 1, Uttam Nagar, Delhi, 110059',
   google: 'https://share.google/0uGkosgoOwWBorHGY',
   instagram: 'https://www.instagram.com/wadhwatrophies/',
   facebook: 'https://www.facebook.com/1052971111243245',

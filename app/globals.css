@@ -81,6 +81,67 @@
   pointer-events: auto;
 }
 
+/* Homepage hero rotating messages */
+
+.hero-rotating-heading {
+  display: grid;
+  place-items: center;
+  min-height: 3.4em;
+}
+
+.hero-message {
+  grid-area: 1 / 1;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hero-message-cycle 15s infinite;
+  pointer-events: none;
+}
+
+.hero-message-1 {
+  animation-delay: 0s;
+}
+
+.hero-message-2 {
+  animation-delay: 5s;
+}
+
+.hero-message-3 {
+  animation-delay: 10s;
+}
+
+@keyframes hero-message-cycle {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  9%,
+  27% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  33%,
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-message {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  .hero-message-1 {
+    opacity: 1;
+  }
+}
+
 @keyframes trophy-rise {
   from {
     opacity: 0;

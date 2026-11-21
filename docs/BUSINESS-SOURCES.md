@@ -8,7 +8,7 @@ Research dates: 7–9 October 2026. Public listing information can be stale; the
 | ----------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Business name                 | Wadhwa Trophies                                                               | User brief and supplied Google share-link redirect                                        |
 | Full public title             | Wadhwa Trophies – Premium Corporate & Sports Awards                           | Title in the supplied share-link redirect                                                 |
-| Location                      | G-1/376, Ground Floor, Street 7, Dal Mill Road, Uttam Nagar, New Delhi 110059 | Justdial search listing; Facebook supports Dal Mill Road / 110059. Confirm before launch. |
+| Location                      |G-1/555, Dal Mill Rd, Phase 1, Uttam Nagar, Delhi, 110059 | Justdial search listing; Facebook supports Dal Mill Road / 110059. Confirm before launch. |
 | Primary phone / WhatsApp      | +91 98731 79389                                                               | Recent Instagram post and public Facebook profile                                         |
 | Alternate public phone        | +91 99105 20524                                                               | Instagram profile and other recent posts; not used as primary to avoid confusing buyers   |
 | Instagram                     | https://www.instagram.com/wadhwatrophies/                                     | Public business profile                                                                   |

@@ -14,28 +14,34 @@ import { media } from '@/lib/media';
 
 export const metadata = { alternates: { canonical: '/' } };
 
+
 const faq = [
   [
+    'Can you help plan awards for our entire event?',
+    'Absolutely. Tell us about your event, and we’ll help plan the recognition across categories — from winner and runner-up trophies to participant medals and special awards. We’ll help bring the entire requirement together.',
+  ],
+  [
     'Can you customise awards with our name and logo?',
-    'Yes. Tell us your event, names, logo and preferred style. We’ll discuss the design and confirm the personalisation details with your quote.',
+    'Yes. Share your event details, names, logo and preferred style. We’ll work with you on the design and confirm the personalisation details along with your quote.',
   ],
   [
-    'Which materials do you offer?',
-    'Our range includes wooden, fibre, acrylic and crystal trophies and mementos, along with cups and medals. Ask us which options suit your event and budget.',
+    'Which materials and award options do you offer?',
+    'Our range includes wooden, fibre, acrylic and crystal trophies and mementos, along with cups and medals. We’ll help you explore options that suit your event, preferences and budget.',
   ],
   [
-    'Can you supply an entire tournament?',
-    'Yes. We can help plan awards from the first match to the final: individual performers, participant medals, runner-up awards and the winning cup. Large tournament cups are available up to 3 feet.',
+    'Can you handle bulk trophy and medal orders?',
+    'Yes. We coordinate bulk award requirements through our trusted manufacturing network. Share your quantity, designs and event date so we can discuss suitable options and confirm production timelines.',
   ],
   [
     'How quickly can my order be ready?',
-    'Timing depends on the quantity, design and personalisation. Share your event date when enquiring, especially for urgent orders, so we can confirm a realistic delivery or pickup date.',
+    'Timing depends on the quantity, design and personalisation requirements. Share your event date when enquiring, especially for urgent orders, so we can confirm a realistic delivery or pickup timeline.',
   ],
   [
-    'How do I order and get a price?',
-    'Choose a catalogue design or share your idea on WhatsApp. Include the quantity, event date and personalisation requirements. We’ll confirm the available options, final price and order details before production.',
+    'How do I place an order and get a quote?',
+    'Choose a design from our collection or share your idea with us on WhatsApp. Include your quantity, event date and personalisation requirements. We’ll discuss the available options, pricing and order details with you before production.',
   ],
 ];
+
 
 export default function Home() {
   const reviews = getReviews();
@@ -48,7 +54,7 @@ export default function Home() {
     telephone: business.phoneHref,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'G-1/376, Ground Floor, Street 7, Dal Mill Road, Uttam Nagar',
+      streetAddress: 'G-1/555, Dal Mill Rd, Phase 1, Uttam Nagar, Delhi, 110059',
       addressLocality: 'New Delhi',
       addressRegion: 'Delhi',
       postalCode: '110059',
@@ -75,10 +81,26 @@ export default function Home() {
           />
           <div className="hero-shade" />
           <div className="hero-inner">
-            <h1>
-              For moments
-              <br />
-              <em>worth remembering.</em>
+            <h1 className="hero-rotating-heading">
+              <span className="hero-message hero-message-1">
+                For moments
+                <br />
+                <em>worth remembering.</em>
+              </span>
+
+              <span className="hero-message hero-message-2">
+                Your event.
+                <br />
+                <em>Every recognition,</em>
+                <br />
+                <em>thoughtfully customised.</em>
+              </span>
+
+              <span className="hero-message hero-message-3">
+                Backed by a
+                <br />
+                <em>trusted manufacturing network.</em>
+              </span>
             </h1>
             <a className="button button-outline" href="#collection">
               Discover the collection
