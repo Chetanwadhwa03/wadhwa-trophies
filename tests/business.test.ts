@@ -73,6 +73,9 @@ test('gross profit and cash collected remain distinct; cancelled orders excluded
       paid: 100010,
       outstanding: 400040,
       profit: 200030,
+      count: 1,
+      costPending: 0,
+      margin: (200030 / 500050) * 100,
     },
   );
 });

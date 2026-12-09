@@ -19,6 +19,7 @@ import {
 import { logoutAction, updateOrderFlag } from '@/app/studio/actions';
 import {
   formatMoney,
+  itemsSummary,
   followupDate,
   followupDue,
   orderTotals,
@@ -26,9 +27,44 @@ import {
   type OrderRecord,
   type ClientRecord,
 } from '@/lib/crm';
+import { formatPercent, marginPercent } from '@/lib/pricing';
 import { OrderEditor } from './order-editor';
 
 type View = 'orders' | 'clients' | 'followups' | 'archive';
+type Period = 'all' | 'this-month' | 'last-month' | 'this-fy' | 'last-fy' | 'custom';
+
+const periodLabels: Record<Period, string> = {
+  all: 'All time',
+  'this-month': 'This month',
+  'last-month': 'Last month',
+  'this-fy': 'This financial year',
+  'last-fy': 'Last financial year',
+  custom: 'Custom dates',
+};
+
+/** Date range for a preset. Indian financial year runs 1 April – 31 March. */
+function periodRange(period: Period, today: string): [string, string] {
+  const [year, month] = today.split('-').map(Number);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const monthEnd = (y: number, m: number) =>
+    `${y}-${pad(m)}-${pad(new Date(Date.UTC(y, m, 0)).getUTCDate())}`;
+  const fyStart = month >= 4 ? year : year - 1;
+  switch (period) {
+    case 'this-month':
+      return [`${year}-${pad(month)}-01`, monthEnd(year, month)];
+    case 'last-month': {
+      const y = month === 1 ? year - 1 : year;
+      const m = month === 1 ? 12 : month - 1;
+      return [`${y}-${pad(m)}-01`, monthEnd(y, m)];
+    }
+    case 'this-fy':
+      return [`${fyStart}-04-01`, `${fyStart + 1}-03-31`];
+    case 'last-fy':
+      return [`${fyStart - 1}-04-01`, `${fyStart}-03-31`];
+    default:
+      return ['', ''];
+  }
+}
 
 export function Dashboard({
   orders,
@@ -39,7 +75,9 @@ export function Dashboard({
 }) {
   const [view, setView] = useState<View>('orders');
   const [search, setSearch] = useState('');
-  const [month, setMonth] = useState('');
+  const [period, setPeriod] = useState<Period>('all');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [status, setStatus] = useState('All statuses');
   const [editor, setEditor] = useState<OrderRecord | 'new' | null>(null);
   const [pending, startTransition] = useTransition();
@@ -50,17 +88,20 @@ export function Dashboard({
     () =>
       orders.filter((order) => {
         const matchesSearch =
-          `${order.name} ${order.phone} ${order.organisation} ${order.title}`
+          `${order.name} ${order.phone} ${order.organisation} ${order.title} ${order.items
+            .map((item) => `${item.model_code} ${item.description}`)
+            .join(' ')}`
             .toLowerCase()
             .includes(search.toLowerCase());
         return (
           matchesSearch &&
           Boolean(order.archived) === (view === 'archive') &&
-          (!month || order.order_date.startsWith(month)) &&
+          (!from || order.order_date >= from) &&
+          (!to || order.order_date <= to) &&
           (status === 'All statuses' || order.status === status)
         );
       }),
-    [orders, search, month, status, view],
+    [orders, search, from, to, status, view],
   );
   const totals = orderTotals(visible);
   const titles = [...new Set(orders.map((order) => order.title))].sort();
@@ -70,6 +111,15 @@ export function Dashboard({
     { id: 'followups' as const, label: 'Follow-ups', icon: CalendarClock },
     { id: 'archive' as const, label: 'Archive', icon: Archive },
   ];
+
+  function choosePeriod(next: Period) {
+    setPeriod(next);
+    if (next !== 'custom') {
+      const [start, end] = periodRange(next, today);
+      setFrom(start);
+      setTo(end);
+    }
+  }
 
   function flag(order: OrderRecord, field: 'archived' | 'followup_done', value: boolean) {
     startTransition(async () => {
@@ -112,7 +162,7 @@ export function Dashboard({
               onClick={() => {
                 setView(item.id);
                 setSearch('');
-                setMonth('');
+                choosePeriod('all');
                 setStatus('All statuses');
               }}
             >
@@ -169,21 +219,34 @@ export function Dashboard({
           <>
             <div className="stats-grid">
               {[
-                ['Order value', totals.revenue, 'Confirmed business'],
-                ['Payments received', totals.paid, 'Total collected'],
-                ['Outstanding', totals.outstanding, 'Remaining to collect'],
-                ['Gross profit', totals.profit, 'Order value less costs'],
+                ['Sales', formatMoney(totals.revenue), `${totals.count} orders`],
+                ['Payments received', formatMoney(totals.paid), 'Total collected'],
+                ['Outstanding', formatMoney(totals.outstanding), 'Remaining to collect'],
+                ['Gross profit', formatMoney(totals.profit), 'Sales less costs'],
+                [
+                  'Profit margin',
+                  formatPercent(totals.margin),
+                  totals.costPending
+                    ? `${totals.costPending} order${totals.costPending > 1 ? 's' : ''} with cost pending`
+                    : 'Profit ÷ sales',
+                ],
               ].map(([label, value, detail]) => (
                 <article key={label}>
                   <p>{label}</p>
-                  <strong>{formatMoney(Number(value))}</strong>
+                  <strong>{value}</strong>
                   <small>{detail}</small>
                 </article>
               ))}
             </div>
             <p className="stats-note">
-              Totals reflect your current filters. Cancelled and archived orders are
-              excluded. Gross profit is before overheads and taxes not entered in costs.
+              {periodLabels[period]}
+              {from || to ? ` (${from || '…'} to ${to || '…'})` : ''}. Totals reflect your
+              current filters. Cancelled and archived orders are excluded. Gross profit is
+              before overheads and taxes not entered in costs
+              {totals.costPending
+                ? ', and is provisional where a cost is still pending'
+                : ''}
+              .
             </p>
             {due.length > 0 && (
               <button className="followup-alert" onClick={() => setView('followups')}>
@@ -211,13 +274,37 @@ export function Dashboard({
                   placeholder="Search customer, phone or order…"
                 />
               </label>
+              <select
+                aria-label="Order period"
+                value={period}
+                onChange={(event) => choosePeriod(event.target.value as Period)}
+              >
+                {(Object.keys(periodLabels) as Period[]).map((key) => (
+                  <option key={key} value={key}>
+                    {periodLabels[key]}
+                  </option>
+                ))}
+              </select>
               <label className="inline-label">
-                Order month
+                From
                 <input
-                  aria-label="Filter order month"
-                  type="month"
-                  value={month}
-                  onChange={(event) => setMonth(event.target.value)}
+                  type="date"
+                  value={from}
+                  onChange={(event) => {
+                    setPeriod('custom');
+                    setFrom(event.target.value);
+                  }}
+                />
+              </label>
+              <label className="inline-label">
+                To
+                <input
+                  type="date"
+                  value={to}
+                  onChange={(event) => {
+                    setPeriod('custom');
+                    setTo(event.target.value);
+                  }}
                 />
               </label>
               <select
@@ -237,11 +324,11 @@ export function Dashboard({
                   <option key={item}>{item}</option>
                 ))}
               </select>
-              {(month || search || status !== 'All statuses') && (
+              {(from || to || search || status !== 'All statuses') && (
                 <button
                   className="text-button"
                   onClick={() => {
-                    setMonth('');
+                    choosePeriod('all');
                     setSearch('');
                     setStatus('All statuses');
                   }}
@@ -263,6 +350,7 @@ export function Dashboard({
                     <th>Total / paid</th>
                     <th>Balance</th>
                     <th>Gross profit</th>
+                    <th>Margin</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -272,8 +360,13 @@ export function Dashboard({
                       <td>
                         <strong>{order.name}</strong>
                         <span>{order.title}</span>
+                        {order.items.length > 0 && (
+                          <small className="order-items-summary">
+                            {itemsSummary(order.items)}
+                          </small>
+                        )}
                         <small>
-                          {order.quantity} items · {order.phone}
+                          {order.quantity} pcs · {order.phone}
                         </small>
                       </td>
                       <td>
@@ -300,7 +393,20 @@ export function Dashboard({
                       >
                         {formatMoney(order.total_paise - order.paid_paise)}
                       </td>
-                      <td>{formatMoney(order.total_paise - order.cost_paise)}</td>
+                      <td>
+                        {formatMoney(order.total_paise - order.cost_paise)}
+                        {!!order.cost_pending && (
+                          <small className="cost-pending">Cost pending</small>
+                        )}
+                      </td>
+                      <td>
+                        {formatPercent(
+                          marginPercent(
+                            order.total_paise,
+                            order.total_paise - order.cost_paise,
+                          ),
+                        )}
+                      </td>
                       <td>
                         <div className="row-actions">
                           {view === 'archive' ? (

@@ -54,24 +54,50 @@ export async function saveOrder(input: unknown): Promise<ActionResult> {
       order.paid,
       order.status,
       order.notes,
+      order.cost_pending ? 1 : 0,
       now,
     ];
+    const orderId = order.id ?? randomUUID();
     if (order.id) {
       const updated = await transaction.execute({
         sql: `UPDATE orders SET
           followup_done = CASE WHEN COALESCE(next_tournament, '') <> $1 THEN 0 ELSE followup_done END,
           client_id = $2, title = $3, quantity = $4, order_date = $5, event_date = $6, next_tournament = $7,
-          total_paise = $8, cost_paise = $9, paid_paise = $10, status = $11, notes = $12, updated_at = $13, version = version + 1
-          WHERE id = $14 AND version = $15`,
+          total_paise = $8, cost_paise = $9, paid_paise = $10, status = $11, notes = $12,
+          cost_pending = $13, updated_at = $14, version = version + 1
+          WHERE id = $15 AND version = $16`,
         args: [order.next_tournament, ...values, order.id, order.version!],
       });
       if (updated.rowsAffected !== 1) throw new Error('Stale order version');
     } else {
       await transaction.execute({
         sql: `INSERT INTO orders(client_id, title, quantity, order_date, event_date, next_tournament,
-          total_paise, cost_paise, paid_paise, status, notes, updated_at, id, created_at)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
-        args: [...values, randomUUID(), now],
+          total_paise, cost_paise, paid_paise, status, notes, cost_pending, updated_at, id, created_at)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
+        args: [...values, orderId, now],
+      });
+    }
+    // The order's lines are rewritten as a whole on every save, inside the same transaction.
+    await transaction.execute({
+      sql: 'DELETE FROM order_items WHERE order_id = $1',
+      args: [orderId],
+    });
+    for (const [position, item] of order.items.entries()) {
+      await transaction.execute({
+        sql: `INSERT INTO order_items(id, order_id, position, model_code, size_label,
+          description, quantity, unit_cost_paise, unit_price_paise)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        args: [
+          randomUUID(),
+          orderId,
+          position,
+          item.model_code,
+          item.size_label,
+          item.description,
+          item.quantity,
+          item.unit_cost,
+          item.unit_price,
+        ],
       });
     }
     await transaction.commit();

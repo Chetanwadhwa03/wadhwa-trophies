@@ -107,7 +107,7 @@
 }
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
 }
 .stats-grid article {
@@ -614,5 +614,111 @@ td small {
   .money-fields {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+/* ---- Order lines ---- */
+.order-dialog {
+  width: min(880px, 96vw);
+}
+.order-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.order-line {
+  border: 1px solid var(--border) !important;
+  background: #10110e;
+  padding: 16px !important;
+}
+.line-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(170px, 2fr) minmax(90px, 1fr) 80px minmax(100px, 1fr)
+    minmax(110px, 1fr) 40px;
+  gap: 12px;
+  align-items: start;
+}
+.line-grid label,
+.line-description {
+  margin-bottom: 0 !important;
+  font-size: 0.75rem;
+}
+.line-description {
+  margin-top: 10px !important;
+}
+.line-remove {
+  margin-top: 22px;
+}
+.line-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.line-meta strong {
+  color: var(--gold-light);
+}
+.add-line {
+  align-self: flex-start;
+}
+.lines-total {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 14px;
+  border: 1px solid #d6b77b44;
+}
+.lines-total dt {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.lines-total dd {
+  margin: 4px 0 0;
+  color: var(--gold-light);
+  font-size: 1rem;
+}
+.lines-total small {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+.computed-total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+.computed-total strong {
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.computed-total small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.order-items-summary {
+  color: var(--gold-light) !important;
+}
+.cost-pending {
+  color: #e0a458 !important;
+}
+@media (max-width: 760px) {
+  .line-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .line-remove {
+    margin-top: 0;
+  }
+  .lines-total {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

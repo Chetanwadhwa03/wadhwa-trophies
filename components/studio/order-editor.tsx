@@ -1,11 +1,19 @@
 'use client';
 
-import { useEffect, useRef, useTransition, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { saveOrder } from '@/app/studio/actions';
-import { todayIndia, type ClientRecord, type OrderRecord } from '@/lib/crm';
+import { formatMoney, todayIndia, type ClientRecord, type OrderRecord } from '@/lib/crm';
+import {
+  OrderItems,
+  emptyLine,
+  linesForSave,
+  linesFromOrder,
+  summarise,
+  type LineDraft,
+} from './order-items';
 
 export function OrderEditor({
   order,
@@ -22,6 +30,13 @@ export function OrderEditor({
   const form = useRef<HTMLFormElement>(null);
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  // New orders start with one item line. Older orders without lines keep the manual
+  // total/cost fields until you add an item.
+  const [lines, setLines] = useState<LineDraft[]>(() =>
+    order ? linesFromOrder(order.items ?? []) : [emptyLine()],
+  );
+  const hasLines = lines.length > 0;
+  const sums = summarise(lines);
   useEffect(() => {
     dialog.current?.showModal();
     const previous = document.body.style.overflow;
@@ -47,6 +62,7 @@ export function OrderEditor({
       try {
         const result = await saveOrder({
           ...values,
+          items: linesForSave(lines),
           id: order?.id,
           version: order?.version,
         });
@@ -142,7 +158,7 @@ export function OrderEditor({
           </label>
           <h3>Order</h3>
           <label>
-            Items / order description
+            Order title
             <input
               name="title"
               required
@@ -150,7 +166,7 @@ export function OrderEditor({
               maxLength={200}
               list="past-orders"
               defaultValue={order?.title}
-              placeholder="e.g. Cricket cups + 24 medals"
+              placeholder="e.g. DPS Annual Sports Day 2026"
             />
             <datalist id="past-orders">
               {titles.map((title) => (
@@ -158,18 +174,26 @@ export function OrderEditor({
               ))}
             </datalist>
           </label>
+          <h3>
+            Items <small>(model, size, quantity, cost and your selling price)</small>
+          </h3>
+          <OrderItems lines={lines} onChange={setLines} />
           <div className="form-grid">
-            <label>
-              Quantity
-              <input
-                name="quantity"
-                required
-                type="number"
-                min="1"
-                max="100000"
-                defaultValue={order?.quantity ?? 1}
-              />
-            </label>
+            {hasLines ? (
+              <input type="hidden" name="quantity" value={Math.max(1, sums.quantity)} />
+            ) : (
+              <label>
+                Quantity
+                <input
+                  name="quantity"
+                  required
+                  type="number"
+                  min="1"
+                  max="100000"
+                  defaultValue={order?.quantity ?? 1}
+                />
+              </label>
+            )}
             <label>
               Status
               <select name="status" defaultValue={order?.status || 'Confirmed'}>
@@ -207,30 +231,40 @@ export function OrderEditor({
             Payments & cost <small>(INR)</small>
           </h3>
           <div className="money-fields">
-            <label>
-              Order total ₹
-              <input
-                required
-                name="total"
-                type="number"
-                min="0"
-                max="999999999"
-                step="0.01"
-                defaultValue={order ? order.total_paise / 100 : ''}
-              />
-            </label>
-            <label>
-              Total cost ₹
-              <input
-                required
-                name="cost"
-                type="number"
-                min="0"
-                max="999999999"
-                step="0.01"
-                defaultValue={order ? order.cost_paise / 100 : ''}
-              />
-            </label>
+            {hasLines ? (
+              <p className="computed-total">
+                Order total
+                <strong>{formatMoney(sums.total)}</strong>
+                <small>From the items above</small>
+              </p>
+            ) : (
+              <>
+                <label>
+                  Order total ₹
+                  <input
+                    required
+                    name="total"
+                    type="number"
+                    min="0"
+                    max="999999999"
+                    step="0.01"
+                    defaultValue={order ? order.total_paise / 100 : ''}
+                  />
+                </label>
+                <label>
+                  Total cost ₹
+                  <input
+                    required
+                    name="cost"
+                    type="number"
+                    min="0"
+                    max="999999999"
+                    step="0.01"
+                    defaultValue={order ? order.cost_paise / 100 : ''}
+                  />
+                </label>
+              </>
+            )}
             <label>
               Total paid ₹
               <input
